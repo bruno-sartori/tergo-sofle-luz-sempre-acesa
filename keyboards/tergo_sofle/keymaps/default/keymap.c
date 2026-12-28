@@ -21,6 +21,7 @@
 #include "layers.h"
 #include "oled.h"
 #include "transactions.h"
+#include "usb_device_state.h"
 
 #include "keymap_brazilian_abnt2.h"
 
@@ -286,6 +287,21 @@ bool rgb_matrix_indicators_user(void) {
     // nao segue so a flag UNDERGLOW.
     rgb_matrix_set_color_all(rgb.r, rgb.g, rgb.b);
     return false;
+}
+
+// Acende a luz sempre que um PC reconhece o teclado: ao ligar o cabo ou ao trocar o KVM.
+// Com o KVM o teclado nao reinicia, entao uma luz apagada pelo outro PC continuaria apagada.
+// So vale depois de um reset do USB, para nao acender no meio da entrada em suspensao.
+void notify_usb_device_state_change_user(enum usb_device_state usb_device_state) {
+    static bool usb_was_reset = false;
+
+    if (usb_device_state == USB_DEVICE_STATE_INIT) {
+        usb_was_reset = true;
+    } else if (usb_device_state == USB_DEVICE_STATE_CONFIGURED && usb_was_reset) {
+        usb_was_reset = false;
+        rgb_matrix_set_suspend_state(false);
+        rgb_matrix_enable_noeeprom();
+    }
 }
 #endif
 
