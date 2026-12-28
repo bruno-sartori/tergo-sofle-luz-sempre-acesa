@@ -49,7 +49,7 @@
 // No SSD1306 original o mesmo 0 ainda rende uma imagem fraca, mas visível.
 #define OLED_BRIGHTNESS 1
 
-#define RGB_MATRIX_TIMEOUT 90000 //ms
+#define RGB_MATRIX_TIMEOUT 0 // 0 = nunca apaga por inatividade. Original da Tergo: 90000 (ms)
 #define RGB_DISABLE_WHEN_USB_SUSPENDED
 // ATENÇÃO: não aumentar.
 // Sujeito a perda de garantia. Pode causar danos na placa controladora.
