@@ -21,6 +21,6 @@ A mudança é `RGB_MATRIX_TIMEOUT` em `0`, em [`config.h`](../keyboards/tergo_so
    git push
    ```
 
-2. O GitHub Actions compila sozinho a cada push. Baixe o `.uf2` **abnt2** em **Actions** > última execução > **Artifacts**.
+2. Compile no GitHub: **Actions** > **Build Tergo Sofle Firmware** > **Run workflow** (em versão, ponha a da Tergo, ex.: `1.10`; ela aparece na tela OLED). Leva cerca de 1 minuto. Baixe o `.uf2` **abnt2** em **Artifacts**, na página da execução.
 3. No Vial, salve o layout (`Ctrl+S`): um firmware recompilado volta as teclas para o padrão de fábrica.
 4. Grave nas duas metades, seguindo o [guia da Tergo](https://tergoteclados.github.io/Tergo-Sofle-Documentation/docs/guias/especifico_versao_padrao/COMO_ATUALIZAR_FIRMWARE), e recarregue o layout no Vial.
